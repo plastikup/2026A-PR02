@@ -1,3 +1,5 @@
+import json
+
 import joblib
 import matplotlib.pyplot as plt
 from sklearn.dummy import DummyClassifier
@@ -5,7 +7,7 @@ from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
 from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 
-from constants import DATASET_PATH, TRAINED_MODEL_PATH
+from constants import DATASET_PATH, METADATA_PATH, TRAINED_MODEL_PATH
 from model.datasetManager import DatasetManager
 
 
@@ -39,6 +41,21 @@ def train() -> None:
 
 	joblib.dump(mlp, TRAINED_MODEL_PATH)
 	print('Model saved successfully!')
+
+	print('dumping metadata...')
+	meta = {
+		'accuracy': mlp.score(X_test, y_test),
+		'layers': mlp.hidden_layer_sizes,
+		'activation': mlp.activation,
+		'solver': mlp.solver,
+		'max_iter': mlp.max_iter,
+		'early_stopping': mlp.early_stopping,
+		'random_state': mlp.random_state,
+		'shuffle': mlp.shuffle,
+		'columns_count': len(X_train[0]),
+		'rows_count': len(X_train),
+	}
+	with open(METADATA_PATH, 'w') as f: json.dump(meta, f, indent=2)
 
 	print('Plotting confusion matrix...')
 	y_pred = mlp.predict(X_test)
