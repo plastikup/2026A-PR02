@@ -1,7 +1,7 @@
 import json
 import math
-import sys
 import os
+import sys
 from typing import get_args
 
 import pygame

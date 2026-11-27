@@ -1,1 +1,1 @@
-class PipelineError(Exception): """Exception raised for custom error scenarios."""
+class PipelineError(Exception): """Exception raised for pipeline exceptions."""
