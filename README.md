@@ -41,6 +41,7 @@ python -m venv .venv
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
+Dans la section « Attributions », téléchargez le jeu de données, placez le fichier dans le dossier `data/` et nommez-le `dataset.csv`.
 
 ## Utilisation
 
