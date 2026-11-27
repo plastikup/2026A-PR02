@@ -3,6 +3,7 @@ import joblib
 import numpy as np
 
 from constants import TRAINED_MODEL_PATH
+from customErrors import PipelineError
 
 
 class PredictionPipeline:
@@ -11,14 +12,18 @@ class PredictionPipeline:
 		self.pipe = [self.__crop_matrix, self.__transpose_matrix, self.__normalize_matrix, self.__center_to_subject]
 
 	def predict(self, rgb_matrix: np.ndarray) -> list[tuple[str, float]]:
-		gray_matrix = np.dot(rgb_matrix, [0.299, 0.587, 0.114])
-		data = gray_matrix
-		for fn in self.pipe:
-			data = fn(data)
+		try:
+			gray_matrix = np.dot(rgb_matrix, [0.299, 0.587, 0.114])
+			data = gray_matrix
+			for fn in self.pipe:
+				data = fn(data)
 
-		data = data.reshape(1, -1)
-		predictions = sorted(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', *self.model.predict_proba(data).tolist()), key=lambda e: -e[1])
-		return predictions
+			data = data.reshape(1, -1)
+			predictions = sorted(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', *self.model.predict_proba(data).tolist()), key=lambda e: -e[1])
+			return predictions
+		except PipelineError:
+			print('grrrrrrrrr an error happened during prediction pipeline:', PipelineError)
+			return []
 
 	def __debug(self, matrix: np.ndarray) -> None:
 		"""For internal usage only. Writes out a provided matrix."""
