@@ -25,3 +25,4 @@
 	```
 - **11/19**: L'IA de Google Search a été utilisé pour générer le code qui transforme un matplotlib graph vers une surface pygame.
 - **11/19**: L'IA de Google Search a été utilisé pour générer le code qui ajoute des custom labels à l'axe des X du graphe d'exploration.
+- **11/27**: Avec nos instructions sur quel genre de 8 unit tests nous souhaitons créer, Gemini a généré les unit tests pour le prediction pipeline. Jialun et moi avons validé que tout avait du sens et que tout fonctionnait
