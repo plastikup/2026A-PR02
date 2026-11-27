@@ -12,6 +12,8 @@ from model.datasetManager import DatasetManager
 
 
 def train() -> None:
+	'''Train the model on the dataset and save it to disk'''
+
 	print('Loading dataset...')
 	dataset, indices = DatasetManager(DATASET_PATH).fetch()
 

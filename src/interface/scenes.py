@@ -86,8 +86,7 @@ class Scenes:
 		}
 
 	@property
-	def active_scene(self):
-		return self._scene
+	def active_scene(self): return self._scene
 
 	@active_scene.setter
 	def active_scene(self, next_scene: ScenesNames):
@@ -95,14 +94,14 @@ class Scenes:
 		self._scene = next_scene
 
 	def refresh_animation_frame(self, window: pygame.Surface, events: list[pygame.event.Event]):
+		'''
+		Call the scene function to refresh the game frame
+		'''
 		# call the scene function
 		self._scenes[self._scene](window, events)
 
 		# clear ephemeral flags and update globals
 		self._switched_scene = False
-
-		#self._globals['previously_mousedown'] = pygame.mouse.get_pressed()[0]
-
 
 	@staticmethod
 	def __build_ui(window: pygame.Surface):
@@ -280,6 +279,7 @@ class Scenes:
 		if data['plt']: window.blit(data['plt'], data['ui']['graphe'])
 
 		self._globals['previously_mousedown'] = dessiner
+
 
 	def __sandbox(self, window: pygame.Surface, events: list[pygame.event.Event]):
 		'''For internal testing and debugging purposes only.'''

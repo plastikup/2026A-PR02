@@ -4,6 +4,10 @@ from interface.scenes import Scenes
 
 
 def ui() -> None:
+	'''
+	Initialize the UI and start the main game loop
+	'''
+
 	# Initialize pygame
 	pygame.init()
 	window = pygame.display.set_mode((1024, 1024), pygame.SCALED | pygame.RESIZABLE | pygame.SRCALPHA)

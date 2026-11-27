@@ -8,6 +8,7 @@ from model.datasetManager import DatasetManager
 
 
 def generate_exploration_graph():
+	'''Generate an exploration graph of the dataset'''
 	datasetManager = DatasetManager(DATASET_PATH)
 	print('exploring', datasetManager)
 	_, indices = datasetManager.fetch()

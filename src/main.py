@@ -2,9 +2,11 @@ from interface.ui import ui
 from model.train import train
 from tools.exploration_graph import generate_exploration_graph
 
+gray_bg, cyan, reset = '\x1b[100m', '\x1b[96m', '\x1b[0m'
+
 
 def bootstrap():
-	gray_bg, cyan, reset = '\x1b[100m', '\x1b[96m', '\x1b[0m'
+	'''Display the initial menu selection screen'''
 
 	print(f'{gray_bg}PR02A26 - Modèle de prédiction - Par Jialun Cao et Junyi Zhang{reset}')
 	print(f'{cyan}Que souhaitez-vous faire?{reset}')

@@ -4,6 +4,9 @@ import pygame
 
 
 def create_best_predictions_graph(predictions: list[tuple[str, float]], rect: pygame.Rect) -> pygame.Surface:
+	'''
+	Generate a bar graph of the best predictions using matplotlib and convert it to a pygame surface
+	'''
 	x = [p[0] for p in predictions[:5]]
 	y = [p[1] for p in predictions[:5]]
 
