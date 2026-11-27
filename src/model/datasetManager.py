@@ -10,6 +10,8 @@ class DatasetManager:
 		if not os.path.exists(path): raise FileNotFoundError()
 		self.path = path
 
+	def __str__(self): return self.path
+
 	def fetch(self) -> tuple[Dataset, Indices]:
 		'''
 		Cherche le jeu de données à partir du fichier système et le retourne normalisé.

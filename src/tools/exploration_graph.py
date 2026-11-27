@@ -8,7 +8,9 @@ from model.datasetManager import DatasetManager
 
 
 def generate_exploration_graph():
-	_, indices = DatasetManager(DATASET_PATH).fetch()
+	datasetManager = DatasetManager(DATASET_PATH)
+	print('exploring', datasetManager)
+	_, indices = datasetManager.fetch()
 	occurrences = Counter(indices).most_common()
 	plt.bar(*zip(*occurrences))
 	plt.xlabel('Lettres')
