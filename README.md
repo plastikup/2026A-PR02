@@ -25,9 +25,22 @@ La prédiction se passe par les étapes suivantes:
 4. Centrer le dessin dans une matrice de 30 x 30
 5. Le dessin est donné au modèle pour le faire prédire
 
+La fonction `lambda` passée à `sorted` dans `src/model/predict.py` trie les lettres prédites par probabilité décroissante.
+
+## Résultat du modèle
+
+Sur l'ensemble de test (20 %, séparation stratifiée avec `random_state=0`), le modèle sauvegardé atteint une exactitude de **86,41 %**. Le modèle de référence `DummyClassifier` obtient **3,85 %** sur le même ensemble. Ce qui veut dire que notre modèle est très performant.
+
 ## Installation
 
-(À COMPLETER)
+L'interface graphique utilise Pygame et se lance localement depuis la racine du projet :
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
 
 ## Utilisation
 
@@ -53,6 +66,37 @@ Dans l'interface, dessinez une lettre sur le canvas blanc, puis utilisez les bou
 
 Si aucun modèle entraîné n'est trouvé au démarrage de l'interface, l'application lance automatiquement l'entraînement.
 
+## Structure du projet
+
+- `data/dataset.csv` : jeu de données utilisé pour l'entraînement et l'évaluation.
+- `src/main.py` : point d'entrée et menu de l'application.
+- `src/model/` : chargement et normalisation des données, entraînement et prédiction.
+- `src/interface/` : interface Pygame et affichage des prédictions.
+- `src/tools/` : outils, dont la génération du graphique d'exploration.
+- `src/tests/` : tests du pipeline de prédiction.
+- `src/utils/` : fonctions utilitaires.
+- `out/` : modèle entraîné et fichiers générés par l'application.
+
+## Les tests avec pytest
+
+Mesure effectuée avec 8 tests réussis. Pour la reproduire après l'installation du projet :
+
+```powershell
+python -m pip install coverage
+python -m coverage run --source=src -m pytest -q
+python -m coverage report -m
+```
+
+| Name | Stmts | Miss | Cover | Missing |
+|---|---:|---:|---:|---|
+| src/constants.py | 6 | 0 | 100% |
+| src/customErrors.py | 0 | 0 | 100% |
+| src/customTypes.py | 4 | 4 | 0% | 1-5 |
+| src/main.py | 17 | 17 | 0% | 1-27 |
+| src/model/predict.py | 41 | 1 | 98% | 33 |
+| src/tests/test_predict.py | 72 | 0 | 100% |
+| **TOTAL** | **140** | **22** | **84%** |
+
 ## Fichers générés
 
 Les résultats sont enregistrés dans le dossier `out/`:
@@ -75,4 +119,10 @@ Les étiquettes sont des valeurs de 1 à 26 qui représentent respectivement une
 ## Attributions
 
 Le jeu de données *Letters of the Alphabet* est licensé sous la [Licence Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Elle est disponible sous [https://data.mendeley.com/datasets/cffdt26cw6/1](https://data.mendeley.com/datasets/cffdt26cw6/1).
+
+## Documentation officielle consultée
+
+- pandas, lecture de fichiers CSV avec [`read_csv`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html).
+- scikit-learn, [`MLPClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html) et [séparation des données avec `train_test_split`](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html).
+- Pygame, [gestion de la surface avec `pygame.Surface`](https://www.pygame.org/docs/ref/surface.html).
 
